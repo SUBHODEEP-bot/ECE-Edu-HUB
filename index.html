@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ⭐ Favicons (cache-bust for testing) ⭐ -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
+    <link rel="shortcut icon" href="/favicon.ico?v=2" />
+    <!-- PNG fallback and apple touch icon (use same logo file) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png?v=2" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Remove the ?v=2 once the new icon is confirmed working to avoid long-term cache-busting -->
+
+    <title>ECE EDU PORTAL - Electronics & Communication Engineering</title>
+    <meta name="description" content="Comprehensive educational portal for ECE students featuring study materials, question papers, syllabus, and departmental updates." />
+    <meta name="author" content="ECE Department" />
+
+    <meta property="og:title" content="ECE EDU PORTAL - Electronics & Communication Engineering" />
+    <meta property="og:description" content="Your comprehensive platform for academic excellence in Electronics & Communication Engineering" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ECE EDU PORTAL" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then((registration) => {
+              console.log('Service Worker registered successfully:', registration);
+            })
+            .catch((error) => {
+              console.error('Service Worker registration failed:', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
