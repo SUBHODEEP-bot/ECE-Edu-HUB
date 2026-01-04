@@ -63,5 +63,5 @@ This project is built with:
 
 
 
-## Live Link: https://ece-edu-hub.netlify.app/  
+## Live Link: https://ece-edu-web.netlify.app/
 
